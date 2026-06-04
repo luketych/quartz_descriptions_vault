@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated from markdown/humanish_map_sources/issues.source.md; edit the Markdown source and regenerate. -->
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" width="1500px" height="950px" viewBox="0 0 1500 950" data-source="markdown/humanish_map_sources/issues.source.md" content="&lt;mxfile host=&quot;Pi&quot; agent=&quot;pi generated markdown map&quot; version=&quot;28.0.4&quot;&gt;
+  &lt;diagram name=&quot;Page-1&quot; id=&quot;issues&quot;&gt;
+    &lt;mxGraphModel dx=&quot;1200&quot; dy=&quot;850&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;1500&quot; pageHeight=&quot;950&quot; math=&quot;0&quot; shadow=&quot;0&quot;&gt;
+      &lt;root&gt;
+        &lt;mxCell id=&quot;0&quot;/&gt;
+        &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;
+        &lt;mxCell id=&quot;source&quot; value=&quot;Issue/finding source&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;Map-ready summaries and dependencies live in markdown/humanish_map_sources/issues.md.&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;&quot; markdownRefs=&quot;markdown/humanish_map_sources/issues.md&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;560&quot; y=&quot;80&quot; width=&quot;380&quot; height=&quot;95&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;service_group&quot; value=&quot;1. Service management&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;tailscaled is enabled/active. /DATA/.local/bin symlinks to app binaries; /usr/local is read-only, so /DATA/.local/bin is documented as stable.&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;&quot; markdownRefs=&quot;markdown/humanish_map_sources/issues.md;markdown/archive/issues--zimaboard_tailscale--03_tailscale_binary_location_non_standard.md;markdown/issues--/issues--zimaboard_tailscale--04_tailscaled_service_uses_non_standard_binary_path.md&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;70&quot; y=&quot;260&quot; width=&quot;360&quot; height=&quot;130&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;resolver_group&quot; value=&quot;2. Resolver safety&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;DNS ownership is known: NetworkManager manages /etc/resolv.conf. Issue-level discovery is resolved; remaining work is a deliberate Tailscale DNS integration decision.&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;&quot; markdownRefs=&quot;markdown/humanish_map_sources/issues.md;markdown/issues--/issues--zimaboard_tailscale--05_dns_ownership_unknown.md;markdown/issues--/issues--zimaboard_tailscale--09_host_diagnostics_needed_for_tailscale_dns_decisions.md&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;570&quot; y=&quot;260&quot; width=&quot;360&quot; height=&quot;130&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;dns_group&quot; value=&quot;3. Tailscale DNS diagnosis&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;Diagnosis complete: direct 100.100.100.100 MagicDNS works. Normal OS lookups fail via Google DNS because accept-dns/CorpDNS is false.&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;&quot; markdownRefs=&quot;markdown/humanish_map_sources/issues.md;markdown/issues--/issues--zimaboard_tailscale--07_tailscale_dns_failure_not_isolated.md;markdown/issues--/issues--zimaboard_tailscale--08_magicdns_split_dns_state_unknown.md;markdown/issues--/issues--zimaboard_tailscale--10_tailscale_logged_out_needs_login.md&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;1070&quot; y=&quot;260&quot; width=&quot;360&quot; height=&quot;130&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;issue04&quot; value=&quot;Issue 04 — service path documented&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;Resolved: ExecStart uses /DATA/.local/bin/tailscaled, a symlink to the app binary. /usr/local is read-only on ZimaOS, so no /usr/local normalization.&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;MD refs: issues--zimaboard_tailscale--04_tailscaled_service_uses_non_standard_binary_path.md&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;&quot; markdownRefs=&quot;markdown/issues--/issues--zimaboard_tailscale--04_tailscaled_service_uses_non_standard_binary_path.md&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;70&quot; y=&quot;470&quot; width=&quot;360&quot; height=&quot;155&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;issue09&quot; value=&quot;Issue 09 — host diagnostics captured&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;Valid ZimaOS host report captured. It now drives follow-ups: NetworkManager DNS, Tailscale login, missing /usr/local symlinks, and service cleanup.&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;MD refs: issues--zimaboard_tailscale--09_host_diagnostics_needed_for_tailscale_dns_decisions.md&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;&quot; markdownRefs=&quot;markdown/issues--/issues--zimaboard_tailscale--09_host_diagnostics_needed_for_tailscale_dns_decisions.md&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;520&quot; y=&quot;470&quot; width=&quot;310&quot; height=&quot;155&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;issue05&quot; value=&quot;Issue 05 — DNS owner identified&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;Resolved: /etc/resolv.conf is NetworkManager-managed with Google DNS; systemd-resolved is absent. Follow-up: plan Tailscale DNS/MagicDNS around NetworkManager.&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;MD refs: issues--zimaboard_tailscale--05_dns_ownership_unknown.md&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;&quot; markdownRefs=&quot;markdown/issues--/issues--zimaboard_tailscale--05_dns_ownership_unknown.md&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;870&quot; y=&quot;470&quot; width=&quot;310&quot; height=&quot;155&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;issue10&quot; value=&quot;Issue 10 — login restored&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;Resolved: tailscale up --accept-dns=false succeeded. zimaboard2 is now in the tailnet at 100.77.194.84.&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;MD refs: issues--zimaboard_tailscale--10_tailscale_logged_out_needs_login.md&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;&quot; markdownRefs=&quot;markdown/issues--/issues--zimaboard_tailscale--10_tailscale_logged_out_needs_login.md&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;70&quot; y=&quot;710&quot; width=&quot;310&quot; height=&quot;145&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;issue07&quot; value=&quot;Issue 07 — DNS isolated&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;Resolved: direct 100.100.100.100 lookups return tailnet IPs; getent/nslookup via OS resolver fails and hits Google DNS. Fault is OS resolver routing.&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;MD refs: issues--zimaboard_tailscale--07_tailscale_dns_failure_not_isolated.md, 6928dba3-bbf1-4bf0-8ab9-a0a8dfc316e5.md&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;&quot; markdownRefs=&quot;markdown/issues--/issues--zimaboard_tailscale--07_tailscale_dns_failure_not_isolated.md;markdown/referenced/6928dba3-bbf1-4bf0-8ab9-a0a8dfc316e5.md&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;520&quot; y=&quot;710&quot; width=&quot;310&quot; height=&quot;145&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;issue08&quot; value=&quot;Issue 08 — MagicDNS state known&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;Resolved: MagicDNS is enabled/working. Host prefs show CorpDNS=false from --accept-dns=false, so OS split DNS is currently disabled.&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;MD refs: issues--zimaboard_tailscale--08_magicdns_split_dns_state_unknown.md, 6928dba3-bbf1-4bf0-8ab9-a0a8dfc316e5.md&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;&quot; markdownRefs=&quot;markdown/issues--/issues--zimaboard_tailscale--08_magicdns_split_dns_state_unknown.md;markdown/referenced/6928dba3-bbf1-4bf0-8ab9-a0a8dfc316e5.md&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;870&quot; y=&quot;710&quot; width=&quot;310&quot; height=&quot;145&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;decision_gate&quot; value=&quot;Resolver decision / accept-dns gate&amp;lt;br&amp;gt;&amp;lt;br&amp;gt;All issue discovery is resolved. Next decision: keep accept-dns=false, or test accept-dns=true / NetworkManager split DNS with rollback.&quot; style=&quot;rhombus;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontStyle=1;&quot; markdownRefs=&quot;markdown/referenced/6928dba3-bbf1-4bf0-8ab9-a0a8dfc316e5.md&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;1195&quot; y=&quot;570&quot; width=&quot;270&quot; height=&quot;180&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;edge_1_source_service_group&quot; value=&quot;&quot; style=&quot;endArrow=block;html=1;rounded=0;strokeColor=#82b366;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;source&quot; target=&quot;service_group&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;edge_2_source_resolver_group&quot; value=&quot;&quot; style=&quot;endArrow=block;html=1;rounded=0;strokeColor=#82b366;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;source&quot; target=&quot;resolver_group&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;edge_3_source_dns_group&quot; value=&quot;&quot; style=&quot;endArrow=block;html=1;rounded=0;strokeColor=#82b366;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;source&quot; target=&quot;dns_group&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;edge_4_service_group_issue04&quot; value=&quot;&quot; style=&quot;endArrow=block;html=1;rounded=0;strokeColor=#82b366;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;service_group&quot; target=&quot;issue04&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;edge_5_resolver_group_issue09&quot; value=&quot;evidence captured&quot; style=&quot;endArrow=block;html=1;rounded=0;strokeColor=#82b366;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;resolver_group&quot; target=&quot;issue09&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;edge_6_issue09_issue05&quot; value=&quot;resolved with evidence&quot; style=&quot;endArrow=block;html=1;rounded=0;strokeColor=#82b366;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;issue09&quot; target=&quot;issue05&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;edge_7_issue09_issue04&quot; value=&quot;resolved with evidence&quot; style=&quot;endArrow=block;html=1;rounded=0;strokeColor=#82b366;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;issue09&quot; target=&quot;issue04&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;edge_8_issue09_issue10&quot; value=&quot;later resolved&quot; style=&quot;endArrow=block;html=1;rounded=0;strokeColor=#82b366;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;issue09&quot; target=&quot;issue10&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;edge_9_issue05_decision_gate&quot; value=&quot;informs&quot; style=&quot;endArrow=block;html=1;rounded=0;strokeColor=#82b366;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;issue05&quot; target=&quot;decision_gate&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;edge_10_dns_group_issue10&quot; value=&quot;login restored&quot; style=&quot;endArrow=block;html=1;rounded=0;strokeColor=#82b366;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;dns_group&quot; target=&quot;issue10&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;edge_11_issue10_issue07&quot; value=&quot;enabled isolation&quot; style=&quot;endArrow=block;html=1;rounded=0;strokeColor=#82b366;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;issue10&quot; target=&quot;issue07&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;edge_12_issue07_issue08&quot; value=&quot;direct DNS works&quot; style=&quot;endArrow=block;html=1;rounded=0;strokeColor=#82b366;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;issue07&quot; target=&quot;issue08&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+        &lt;mxCell id=&quot;edge_13_issue08_decision_gate&quot; value=&quot;informs&quot; style=&quot;endArrow=block;html=1;rounded=0;strokeColor=#82b366;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;issue08&quot; target=&quot;decision_gate&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+      &lt;/root&gt;
+    &lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+&lt;/mxfile&gt;">
+  <defs>
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1500" height="950" fill="#fbfbf8"/>
+  <text x="750.0" y="42" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#1f2933">Zimaboard Tailscale — Issues Resolved and Resolver DNS Decision</text>
+  <g id="edges"><line x1="629.7" y1="175.0" x2="414.6" y2="260.0" stroke="#82b366" stroke-width="2.2" />
+<polygon points="414.6,260.0 421.3,252.6 424.5,260.8" fill="#82b366" />
+<line x1="750.0" y1="175.0" x2="750.0" y2="260.0" stroke="#82b366" stroke-width="2.2" />
+<polygon points="750.0,260.0 745.6,251.0 754.4,251.0" fill="#82b366" />
+<line x1="870.3" y1="175.0" x2="1085.4" y2="260.0" stroke="#82b366" stroke-width="2.2" />
+<polygon points="1085.4,260.0 1075.5,260.8 1078.7,252.6" fill="#82b366" />
+<line x1="250.0" y1="390.0" x2="250.0" y2="470.0" stroke="#82b366" stroke-width="2.2" />
+<polygon points="250.0,470.0 245.6,461.0 254.4,461.0" fill="#82b366" />
+<line x1="728.1" y1="390.0" x2="701.1" y2="470.0" stroke="#82b366" stroke-width="2.2" />
+<polygon points="701.1,470.0 699.8,460.1 708.1,462.9" fill="#82b366" />
+<text x="714.6" y="424.0" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#82b366">evidence captured</text>
+<line x1="830.0" y1="547.5" x2="870.0" y2="547.5" stroke="#82b366" stroke-width="2.2" />
+<polygon points="870.0,547.5 861.0,551.9 861.0,543.1" fill="#82b366" />
+<text x="850.0" y="541.5" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#82b366">resolved with evidence</text>
+<line x1="520.0" y1="547.5" x2="430.0" y2="547.5" stroke="#82b366" stroke-width="2.2" />
+<polygon points="430.0,547.5 439.0,543.1 439.0,551.9" fill="#82b366" />
+<text x="475.0" y="541.5" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#82b366">resolved with evidence</text>
+<line x1="526.6" y1="625.0" x2="363.8" y2="710.0" stroke="#82b366" stroke-width="2.2" />
+<polygon points="363.8,710.0 369.8,702.0 373.8,709.7" fill="#82b366" />
+<text x="445.2" y="661.5" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#82b366">later resolved</text>
+<line x1="1180.0" y1="604.7" x2="1232.8" y2="624.1" stroke="#82b366" stroke-width="2.2" />
+<polygon points="1232.8,624.1 1222.9,625.2 1225.9,616.9" fill="#82b366" />
+<text x="1206.4" y="608.4" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#82b366">informs</text>
+<line x1="1104.4" y1="390.0" x2="380.0" y2="713.3" stroke="#82b366" stroke-width="2.2" />
+<polygon points="380.0,713.3 386.4,705.7 390.0,713.7" fill="#82b366" />
+<text x="742.2" y="545.7" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#82b366">login restored</text>
+<line x1="380.0" y1="782.5" x2="520.0" y2="782.5" stroke="#82b366" stroke-width="2.2" />
+<polygon points="520.0,782.5 511.0,786.9 511.0,778.1" fill="#82b366" />
+<text x="450.0" y="776.5" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#82b366">enabled isolation</text>
+<line x1="830.0" y1="782.5" x2="870.0" y2="782.5" stroke="#82b366" stroke-width="2.2" />
+<polygon points="870.0,782.5 861.0,786.9 861.0,778.1" fill="#82b366" />
+<text x="850.0" y="776.5" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#82b366">direct DNS works</text>
+<line x1="1180.0" y1="720.2" x2="1232.8" y2="699.0" stroke="#82b366" stroke-width="2.2" />
+<polygon points="1232.8,699.0 1226.1,706.5 1222.8,698.3" fill="#82b366" />
+<text x="1206.4" y="703.6" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#82b366">informs</text></g>
+  <g id="nodes" filter="url(#cardShadow)"><a class="pi-drawio-link" href="../../markdown/humanish_map_sources/issues.md" xlink:href="../../markdown/humanish_map_sources/issues.md" target="_blank"><g id="node-source" data-refs="markdown/humanish_map_sources/issues.md">
+<title>Markdown references:
+markdown/humanish_map_sources/issues.md</title>
+<rect x="560.0" y="80.0" width="380.0" height="95.0" rx="18" ry="18" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2" />
+<text x="750.0" y="115.5" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" fill="#1f2933">
+<tspan x="750.0" y="115.5" font-size="16" font-weight="700">Issue/finding source</tspan>
+<tspan x="750.0" y="139.5" font-size="13">Map-ready summaries and dependencies live in</tspan>
+<tspan x="750.0" y="154.5" font-size="13">markdown/humanish_map_sources/issues.md.</tspan>
+</text>
+</g></a>
+<a class="pi-drawio-link" href="../../markdown/humanish_map_sources/issues.md" xlink:href="../../markdown/humanish_map_sources/issues.md" target="_blank"><g id="node-service_group" data-refs="markdown/humanish_map_sources/issues.md;markdown/archive/issues--zimaboard_tailscale--03_tailscale_binary_location_non_standard.md;markdown/issues--/issues--zimaboard_tailscale--04_tailscaled_service_uses_non_standard_binary_path.md">
+<title>Markdown references:
+markdown/humanish_map_sources/issues.md
+markdown/archive/issues--zimaboard_tailscale--03_tailscale_binary_location_non_standard.md
+markdown/issues--/issues--zimaboard_tailscale--04_tailscaled_service_uses_non_standard_binary_path.md</title>
+<rect x="70.0" y="260.0" width="360.0" height="130.0" rx="18" ry="18" fill="#d5e8d4" stroke="#82b366" stroke-width="2" />
+<text x="250.0" y="298.0" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" fill="#1f2933">
+<tspan x="250.0" y="298.0" font-size="16" font-weight="700">1. Service management</tspan>
+<tspan x="250.0" y="322.0" font-size="13">tailscaled is enabled/active.</tspan>
+<tspan x="250.0" y="337.0" font-size="13">/DATA/.local/bin symlinks to app binaries;</tspan>
+<tspan x="250.0" y="352.0" font-size="13">/usr/local is read-only, so</tspan>
+<tspan x="250.0" y="367.0" font-size="13">/DATA/.local/bin is documented as stable.</tspan>
+</text>
+</g></a>
+<a class="pi-drawio-link" href="../../markdown/humanish_map_sources/issues.md" xlink:href="../../markdown/humanish_map_sources/issues.md" target="_blank"><g id="node-resolver_group" data-refs="markdown/humanish_map_sources/issues.md;markdown/issues--/issues--zimaboard_tailscale--05_dns_ownership_unknown.md;markdown/issues--/issues--zimaboard_tailscale--09_host_diagnostics_needed_for_tailscale_dns_decisions.md">
+<title>Markdown references:
+markdown/humanish_map_sources/issues.md
+markdown/issues--/issues--zimaboard_tailscale--05_dns_ownership_unknown.md
+markdown/issues--/issues--zimaboard_tailscale--09_host_diagnostics_needed_for_tailscale_dns_decisions.md</title>
+<rect x="570.0" y="260.0" width="360.0" height="130.0" rx="18" ry="18" fill="#d5e8d4" stroke="#82b366" stroke-width="2" />
+<text x="750.0" y="290.5" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" fill="#1f2933">
+<tspan x="750.0" y="290.5" font-size="16" font-weight="700">2. Resolver safety</tspan>
+<tspan x="750.0" y="314.5" font-size="13">DNS ownership is known: NetworkManager</tspan>
+<tspan x="750.0" y="329.5" font-size="13">manages /etc/resolv.conf. Issue-level</tspan>
+<tspan x="750.0" y="344.5" font-size="13">discovery is resolved; remaining work is a</tspan>
+<tspan x="750.0" y="359.5" font-size="13">deliberate Tailscale DNS integration</tspan>
+<tspan x="750.0" y="374.5" font-size="13">decision.</tspan>
+</text>
+</g></a>
+<a class="pi-drawio-link" href="../../markdown/humanish_map_sources/issues.md" xlink:href="../../markdown/humanish_map_sources/issues.md" target="_blank"><g id="node-dns_group" data-refs="markdown/humanish_map_sources/issues.md;markdown/issues--/issues--zimaboard_tailscale--07_tailscale_dns_failure_not_isolated.md;markdown/issues--/issues--zimaboard_tailscale--08_magicdns_split_dns_state_unknown.md;markdown/issues--/issues--zimaboard_tailscale--10_tailscale_logged_out_needs_login.md">
+<title>Markdown references:
+markdown/humanish_map_sources/issues.md
+markdown/issues--/issues--zimaboard_tailscale--07_tailscale_dns_failure_not_isolated.md
+markdown/issues--/issues--zimaboard_tailscale--08_magicdns_split_dns_state_unknown.md
+markdown/issues--/issues--zimaboard_tailscale--10_tailscale_logged_out_needs_login.md</title>
+<rect x="1070.0" y="260.0" width="360.0" height="130.0" rx="18" ry="18" fill="#d5e8d4" stroke="#82b366" stroke-width="2" />
+<text x="1250.0" y="298.0" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" fill="#1f2933">
+<tspan x="1250.0" y="298.0" font-size="16" font-weight="700">3. Tailscale DNS diagnosis</tspan>
+<tspan x="1250.0" y="322.0" font-size="13">Diagnosis complete: direct 100.100.100.100</tspan>
+<tspan x="1250.0" y="337.0" font-size="13">MagicDNS works. Normal OS lookups fail via</tspan>
+<tspan x="1250.0" y="352.0" font-size="13">Google DNS because accept-dns/CorpDNS is</tspan>
+<tspan x="1250.0" y="367.0" font-size="13">false.</tspan>
+</text>
+</g></a>
+<a class="pi-drawio-link" href="../../markdown/issues--/issues--zimaboard_tailscale--04_tailscaled_service_uses_non_standard_binary_path.md" xlink:href="../../markdown/issues--/issues--zimaboard_tailscale--04_tailscaled_service_uses_non_standard_binary_path.md" target="_blank"><g id="node-issue04" data-refs="markdown/issues--/issues--zimaboard_tailscale--04_tailscaled_service_uses_non_standard_binary_path.md">
+<title>Markdown references:
+markdown/issues--/issues--zimaboard_tailscale--04_tailscaled_service_uses_non_standard_binary_path.md</title>
+<rect x="70.0" y="470.0" width="360.0" height="155.0" rx="18" ry="18" fill="#d5e8d4" stroke="#82b366" stroke-width="2" />
+<text x="250.0" y="504.5" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" fill="#1f2933">
+<tspan x="250.0" y="504.5" font-size="16" font-weight="700">Issue 04 — service path documented</tspan>
+<tspan x="250.0" y="528.5" font-size="13">Resolved: ExecStart uses</tspan>
+<tspan x="250.0" y="543.5" font-size="13">/DATA/.local/bin/tailscaled, a symlink to</tspan>
+<tspan x="250.0" y="558.5" font-size="13">the app binary. /usr/local is read-only on</tspan>
+<tspan x="250.0" y="573.5" font-size="13">ZimaOS, so no /usr/local normalization.</tspan>
+<tspan x="250.0" y="594.5" font-size="10" font-weight="700" fill="#475467">MD refs: issues--zimaboard_tailscale--</tspan>
+<tspan x="250.0" y="606.5" font-size="10" font-weight="700" fill="#475467">04_tailscaled_service_uses_non_standard_binary_path.md</tspan>
+</text>
+</g></a>
+<a class="pi-drawio-link" href="../../markdown/issues--/issues--zimaboard_tailscale--09_host_diagnostics_needed_for_tailscale_dns_decisions.md" xlink:href="../../markdown/issues--/issues--zimaboard_tailscale--09_host_diagnostics_needed_for_tailscale_dns_decisions.md" target="_blank"><g id="node-issue09" data-refs="markdown/issues--/issues--zimaboard_tailscale--09_host_diagnostics_needed_for_tailscale_dns_decisions.md">
+<title>Markdown references:
+markdown/issues--/issues--zimaboard_tailscale--09_host_diagnostics_needed_for_tailscale_dns_decisions.md</title>
+<rect x="520.0" y="470.0" width="310.0" height="155.0" rx="18" ry="18" fill="#d5e8d4" stroke="#82b366" stroke-width="2" />
+<text x="675.0" y="488.0" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" fill="#1f2933">
+<tspan x="675.0" y="488.0" font-size="16" font-weight="700">Issue 09 — host diagnostics</tspan>
+<tspan x="675.0" y="506.0" font-size="16" font-weight="700">captured</tspan>
+<tspan x="675.0" y="530.0" font-size="13">Valid ZimaOS host report captured.</tspan>
+<tspan x="675.0" y="545.0" font-size="13">It now drives follow-ups:</tspan>
+<tspan x="675.0" y="560.0" font-size="13">NetworkManager DNS, Tailscale login,</tspan>
+<tspan x="675.0" y="575.0" font-size="13">missing /usr/local symlinks, and</tspan>
+<tspan x="675.0" y="590.0" font-size="13">service cleanup.</tspan>
+<tspan x="675.0" y="611.0" font-size="10" font-weight="700" fill="#475467">MD refs: issues--zimaboard_tailscale--</tspan>
+<tspan x="675.0" y="623.0" font-size="10" font-weight="700" fill="#475467">09_host_diagnostics_needed_for_tailscale_dns_decisions.md</tspan>
+</text>
+</g></a>
+<a class="pi-drawio-link" href="../../markdown/issues--/issues--zimaboard_tailscale--05_dns_ownership_unknown.md" xlink:href="../../markdown/issues--/issues--zimaboard_tailscale--05_dns_ownership_unknown.md" target="_blank"><g id="node-issue05" data-refs="markdown/issues--/issues--zimaboard_tailscale--05_dns_ownership_unknown.md">
+<title>Markdown references:
+markdown/issues--/issues--zimaboard_tailscale--05_dns_ownership_unknown.md</title>
+<rect x="870.0" y="470.0" width="310.0" height="155.0" rx="18" ry="18" fill="#d5e8d4" stroke="#82b366" stroke-width="2" />
+<text x="1025.0" y="488.0" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" fill="#1f2933">
+<tspan x="1025.0" y="488.0" font-size="16" font-weight="700">Issue 05 — DNS owner</tspan>
+<tspan x="1025.0" y="506.0" font-size="16" font-weight="700">identified</tspan>
+<tspan x="1025.0" y="530.0" font-size="13">Resolved: /etc/resolv.conf is</tspan>
+<tspan x="1025.0" y="545.0" font-size="13">NetworkManager-managed with Google</tspan>
+<tspan x="1025.0" y="560.0" font-size="13">DNS; systemd-resolved is absent.</tspan>
+<tspan x="1025.0" y="575.0" font-size="13">Follow-up: plan Tailscale</tspan>
+<tspan x="1025.0" y="590.0" font-size="13">DNS/MagicDNS around NetworkManager.</tspan>
+<tspan x="1025.0" y="611.0" font-size="10" font-weight="700" fill="#475467">MD refs: issues--zimaboard_tailscale--</tspan>
+<tspan x="1025.0" y="623.0" font-size="10" font-weight="700" fill="#475467">05_dns_ownership_unknown.md</tspan>
+</text>
+</g></a>
+<a class="pi-drawio-link" href="../../markdown/issues--/issues--zimaboard_tailscale--10_tailscale_logged_out_needs_login.md" xlink:href="../../markdown/issues--/issues--zimaboard_tailscale--10_tailscale_logged_out_needs_login.md" target="_blank"><g id="node-issue10" data-refs="markdown/issues--/issues--zimaboard_tailscale--10_tailscale_logged_out_needs_login.md">
+<title>Markdown references:
+markdown/issues--/issues--zimaboard_tailscale--10_tailscale_logged_out_needs_login.md</title>
+<rect x="70.0" y="710.0" width="310.0" height="145.0" rx="18" ry="18" fill="#d5e8d4" stroke="#82b366" stroke-width="2" />
+<text x="225.0" y="747.0" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" fill="#1f2933">
+<tspan x="225.0" y="747.0" font-size="16" font-weight="700">Issue 10 — login restored</tspan>
+<tspan x="225.0" y="771.0" font-size="13">Resolved: tailscale up --accept-</tspan>
+<tspan x="225.0" y="786.0" font-size="13">dns=false succeeded. zimaboard2 is</tspan>
+<tspan x="225.0" y="801.0" font-size="13">now in the tailnet at 100.77.194.84.</tspan>
+<tspan x="225.0" y="822.0" font-size="10" font-weight="700" fill="#475467">MD refs: issues--zimaboard_tailscale--</tspan>
+<tspan x="225.0" y="834.0" font-size="10" font-weight="700" fill="#475467">10_tailscale_logged_out_needs_login.md</tspan>
+</text>
+</g></a>
+<a class="pi-drawio-link" href="../../markdown/issues--/issues--zimaboard_tailscale--07_tailscale_dns_failure_not_isolated.md" xlink:href="../../markdown/issues--/issues--zimaboard_tailscale--07_tailscale_dns_failure_not_isolated.md" target="_blank"><g id="node-issue07" data-refs="markdown/issues--/issues--zimaboard_tailscale--07_tailscale_dns_failure_not_isolated.md;markdown/referenced/6928dba3-bbf1-4bf0-8ab9-a0a8dfc316e5.md">
+<title>Markdown references:
+markdown/issues--/issues--zimaboard_tailscale--07_tailscale_dns_failure_not_isolated.md
+markdown/referenced/6928dba3-bbf1-4bf0-8ab9-a0a8dfc316e5.md</title>
+<rect x="520.0" y="710.0" width="310.0" height="145.0" rx="18" ry="18" fill="#d5e8d4" stroke="#82b366" stroke-width="2" />
+<text x="675.0" y="726.0" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" fill="#1f2933">
+<tspan x="675.0" y="726.0" font-size="16" font-weight="700">Issue 07 — DNS isolated</tspan>
+<tspan x="675.0" y="750.0" font-size="13">Resolved: direct 100.100.100.100</tspan>
+<tspan x="675.0" y="765.0" font-size="13">lookups return tailnet IPs;</tspan>
+<tspan x="675.0" y="780.0" font-size="13">getent/nslookup via OS resolver</tspan>
+<tspan x="675.0" y="795.0" font-size="13">fails and hits Google DNS. Fault is</tspan>
+<tspan x="675.0" y="810.0" font-size="13">OS resolver routing.</tspan>
+<tspan x="675.0" y="831.0" font-size="10" font-weight="700" fill="#475467">MD refs: issues--zimaboard_tailscale--</tspan>
+<tspan x="675.0" y="843.0" font-size="10" font-weight="700" fill="#475467">07_tailscale_dns_failure_not_isolated.md,</tspan>
+<tspan x="675.0" y="855.0" font-size="10" font-weight="700" fill="#475467">6928dba3-bbf1-4bf0-8ab9-a0a8dfc316e5.md</tspan>
+</text>
+</g></a>
+<a class="pi-drawio-link" href="../../markdown/issues--/issues--zimaboard_tailscale--08_magicdns_split_dns_state_unknown.md" xlink:href="../../markdown/issues--/issues--zimaboard_tailscale--08_magicdns_split_dns_state_unknown.md" target="_blank"><g id="node-issue08" data-refs="markdown/issues--/issues--zimaboard_tailscale--08_magicdns_split_dns_state_unknown.md;markdown/referenced/6928dba3-bbf1-4bf0-8ab9-a0a8dfc316e5.md">
+<title>Markdown references:
+markdown/issues--/issues--zimaboard_tailscale--08_magicdns_split_dns_state_unknown.md
+markdown/referenced/6928dba3-bbf1-4bf0-8ab9-a0a8dfc316e5.md</title>
+<rect x="870.0" y="710.0" width="310.0" height="145.0" rx="18" ry="18" fill="#d5e8d4" stroke="#82b366" stroke-width="2" />
+<text x="1025.0" y="717.0" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" fill="#1f2933">
+<tspan x="1025.0" y="717.0" font-size="16" font-weight="700">Issue 08 — MagicDNS state</tspan>
+<tspan x="1025.0" y="735.0" font-size="16" font-weight="700">known</tspan>
+<tspan x="1025.0" y="759.0" font-size="13">Resolved: MagicDNS is</tspan>
+<tspan x="1025.0" y="774.0" font-size="13">enabled/working. Host prefs show</tspan>
+<tspan x="1025.0" y="789.0" font-size="13">CorpDNS=false from --accept-</tspan>
+<tspan x="1025.0" y="804.0" font-size="13">dns=false, so OS split DNS is</tspan>
+<tspan x="1025.0" y="819.0" font-size="13">currently disabled.</tspan>
+<tspan x="1025.0" y="840.0" font-size="10" font-weight="700" fill="#475467">MD refs: issues--zimaboard_tailscale--</tspan>
+<tspan x="1025.0" y="852.0" font-size="10" font-weight="700" fill="#475467">08_magicdns_split_dns_state_unknown.md,</tspan>
+<tspan x="1025.0" y="864.0" font-size="10" font-weight="700" fill="#475467">6928dba3-bbf1-4bf0-8ab9-a0a8dfc316e5.md</tspan>
+</text>
+</g></a>
+<a class="pi-drawio-link" href="../../markdown/referenced/6928dba3-bbf1-4bf0-8ab9-a0a8dfc316e5.md" xlink:href="../../markdown/referenced/6928dba3-bbf1-4bf0-8ab9-a0a8dfc316e5.md" target="_blank"><g id="node-decision_gate" data-refs="markdown/referenced/6928dba3-bbf1-4bf0-8ab9-a0a8dfc316e5.md">
+<title>Markdown references:
+markdown/referenced/6928dba3-bbf1-4bf0-8ab9-a0a8dfc316e5.md</title>
+<polygon points="1330.0,570.0 1465.0,660.0 1330.0,750.0 1195.0,660.0" fill="#e1d5e7" stroke="#9673a6" stroke-width="2" />
+<text x="1330.0" y="609.0" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" fill="#1f2933">
+<tspan x="1330.0" y="609.0" font-size="16" font-weight="700">Resolver decision /</tspan>
+<tspan x="1330.0" y="627.0" font-size="16" font-weight="700">accept-dns gate</tspan>
+<tspan x="1330.0" y="651.0" font-size="13">All issue discovery is</tspan>
+<tspan x="1330.0" y="666.0" font-size="13">resolved. Next decision:</tspan>
+<tspan x="1330.0" y="681.0" font-size="13">keep accept-dns=false, or</tspan>
+<tspan x="1330.0" y="696.0" font-size="13">test accept-dns=true /</tspan>
+<tspan x="1330.0" y="711.0" font-size="13">NetworkManager split DNS</tspan>
+<tspan x="1330.0" y="726.0" font-size="13">with rollback.</tspan>
+</text>
+</g></a></g>
+  <text x="18" y="932" text-anchor="start" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11" fill="#667085">Source: markdown/humanish_map_sources/issues.source.md</text>
+  <text x="1482" y="932" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11" fill="#667085">Generated from Markdown; node tooltips/data-refs carry MD paths</text>
+</svg>

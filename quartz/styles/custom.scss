@@ -1,0 +1,188 @@
+@use "./variables.scss" as *;
+
+
+
+// Local migration helpers for the descriptions_vault symlink farm.
+// Quartz adds external-link icons inside raw HTML anchors; hide those inside
+// transparent Draw.io click-map overlays so they stay invisible.
+.pi-clickable-drawio-map {
+  max-width: 100%;
+  overflow: hidden;
+
+  a {
+    font-size: 0;
+    line-height: 0;
+  }
+
+  a.external .external-icon {
+    display: none !important;
+  }
+}
+
+article img[src*=".drawio.svg"] {
+  max-width: 100%;
+  height: auto;
+}
+
+.drawio-zoom-host {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 0.35rem;
+}
+
+.drawio-zoom-img-host {
+  display: block;
+  margin: 1rem 0;
+}
+
+.drawio-zoom-img-host .drawio-zoom-content {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.drawio-zoom-img-host img,
+.drawio-zoom-img-host svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.pi-clickable-drawio-map.drawio-zoom-host {
+  touch-action: none;
+}
+
+.pi-clickable-drawio-map.drawio-zoom-host > .drawio-zoom-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  line-height: 0;
+}
+
+.drawio-zoom-content {
+  transform-origin: 0 0;
+  transition:
+    transform 120ms ease,
+    width 120ms ease,
+    height 120ms ease;
+}
+
+.pi-clickable-drawio-map.drawio-zoom-host > .drawio-zoom-content > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+
+.drawio-zoom-host.is-zoomed .drawio-zoom-content {
+  cursor: grab;
+}
+
+.drawio-zoom-host.is-dragging .drawio-zoom-content {
+  cursor: grabbing;
+  transition: none;
+}
+
+.drawio-zoom-host.is-dragging a {
+  pointer-events: none;
+}
+
+.drawio-zoom-toolbar {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 9999;
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.5rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--light) 90%, transparent);
+  box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 20%);
+  backdrop-filter: blur(10px);
+  line-height: 1;
+}
+
+.drawio-zoom-toolbar.is-active {
+  display: flex;
+}
+
+.drawio-zoom-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.drawio-pan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 2rem);
+  grid-auto-rows: 2rem;
+  gap: 0.25rem;
+  justify-content: center;
+}
+
+.drawio-pan-spacer {
+  display: block;
+}
+
+.drawio-zoom-button,
+.drawio-zoom-status {
+  min-width: 2rem;
+  min-height: 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.drawio-zoom-button {
+  padding: 0.35rem 0.6rem;
+  color: var(--dark);
+  background: var(--lightgray);
+  cursor: pointer;
+}
+
+.drawio-pan-button {
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.drawio-zoom-reset {
+  padding-inline: 0.7rem;
+}
+
+.drawio-zoom-button:hover,
+.drawio-zoom-button:focus-visible {
+  color: var(--light);
+  background: var(--secondary);
+}
+
+.drawio-zoom-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--darkgray);
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.drawio-zoom-hint {
+  max-width: 10rem;
+  color: var(--darkgray);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: center;
+}

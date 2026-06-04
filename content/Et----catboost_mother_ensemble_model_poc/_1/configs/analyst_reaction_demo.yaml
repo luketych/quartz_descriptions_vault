@@ -1,0 +1,150 @@
+experiment:
+  name: analyst_reaction_demo
+  description: Demo model predicting post-upgrade returns
+  random_seed: 42
+
+target:
+  name: analyst_intraday_return_after_upgrade
+  type: regression
+  prediction_time_column: event_time
+  label_start_rule: next_available_intraday_bar_after_event
+  label_end_rule: same_day_close
+  horizon: intraday
+  allow_overnight: false
+  latest_entry_time: "15:30:00"
+
+data:
+  events_path: data/sample/analyst_events.csv
+  prices_path: data/sample/prices.csv
+  regime_path: data/sample/market_regime.csv
+
+split:
+  method: walk_forward_simple
+  train_window: expanding
+  train_start: 2018-01-01
+  test_start: 2022-01-01
+  test_end: 2023-01-01
+  purge_overlapping_labels: true
+  embargo_days: 1
+
+features:
+  analyst_name:
+    enabled: true
+    family: analyst
+    type: categorical
+    known_at: event_time
+    availability_lag: 0s
+
+  ticker:
+    enabled: true
+    family: identity
+    type: categorical
+    known_at: event_time
+    availability_lag: 0s
+
+  prior_upgrades_last_24h:
+    enabled: true
+    family: event_sequence
+    type: numeric
+    known_at: event_time
+    lookback: 24h
+    availability_lag: 0s
+    params:
+      normalize_by_coverage: true
+
+  prior_downgrades_last_24h:
+    enabled: true
+    family: event_sequence
+    type: numeric
+    known_at: event_time
+    lookback: 24h
+    availability_lag: 0s
+    params:
+      normalize_by_coverage: true
+
+  resistance_distance_pct:
+    enabled: false
+    family: technical
+    type: numeric
+    known_at: previous_close
+    availability_lag: 0s
+
+  market_regime:
+    enabled: true
+    family: regime
+    type: categorical
+    known_at: prediction_time
+    availability_lag: 0s
+
+event_filters:
+  cluster_window: 24h
+  cluster_keys:
+    - ticker
+    - sector
+  compute_cluster_features: true
+  live_filter_mode: none
+
+catboost:
+  iterations: 500
+  depth: 6
+  learning_rate: 0.05
+  loss_function: RMSE
+  verbose: false
+
+baseline:
+  enabled: true
+  method: train_target_mean
+
+backtest:
+  strategy_id: threshold_intraday_exit_eod
+  signal_column: prediction
+  entry_rule: prediction_above_threshold
+  exit_rule: exit_all_by_eod
+  threshold: 0.01
+  allow_overnight: false
+  latest_entry_time: "15:30:00"
+  initial_cash: 100000
+  position_size_pct: 0.02
+  transaction_cost_bps: 5
+  slippage_bps: 10
+  max_positions_per_cluster: 1
+  min_average_dollar_volume: 10000000
+
+cache:
+  enabled: true
+  cache_dir: artifacts/cache
+  dataset_cache: true
+  feature_cache: true
+  model_cache: false
+  prediction_cache: true
+  backtest_cache: true
+  force_rebuild_dataset: false
+  force_recompute_features: false
+  force_retrain_model: false
+  force_regenerate_predictions: false
+  force_rerun_backtest: false
+
+automation:
+  run_mode: single
+  fail_fast: true
+  write_intermediate_outputs: true
+  allow_config_sweeps: false
+
+evaluation:
+  model_metrics:
+    - rmse
+    - mae
+    - directional_accuracy
+    - prediction_actual_correlation
+  backtest_metrics:
+    - total_return
+    - win_rate
+    - average_trade_return
+    - max_drawdown
+    - sharpe_like
+    - number_of_trades
+  slices:
+    - market_regime
+    - sector
+    - cluster_size_bucket
+    - prediction_decile
